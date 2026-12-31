@@ -130,7 +130,36 @@ article { max-width: 820px; margin: 0 auto; }
 
 footer { display: flex; justify-content: center; gap: 24px; padding: 24px; font-size: 14px; }
 
+/* Pop-up photo viewer */
+.viewer {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 16px 72px; border: 0;
+  background: rgba(8, 14, 20, .92);
+  color: var(--text);
+}
+.viewer[open] { display: flex; align-items: center; justify-content: center; }
+.viewer::backdrop { background: none; }
+.viewer figure { max-width: 100%; text-align: center; }
+.viewer img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border: 8px solid #f7f4ec; }
+.viewer figcaption { margin-top: 14px; }
+.viewer button {
+  position: absolute; width: 48px; height: 48px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .16); color: #fff;
+  font: 32px/1 Arial, sans-serif; cursor: pointer;
+}
+.viewer button:hover { background: rgba(255, 255, 255, .35); }
+.viewer .close { top: 16px; right: 16px; }
+.viewer .prev { left: 12px; top: calc(50% - 24px); }
+.viewer .next { right: 12px; top: calc(50% - 24px); }
+body:has(.viewer[open]) { overflow: hidden; }
+
 @media (max-width: 720px) {
+  .viewer { padding: 72px 12px; }
+  .viewer img { max-height: 62vh; }
+  .viewer .prev, .viewer .next { top: auto; bottom: 16px; }
+  .viewer .prev { left: calc(50% - 64px); }
+  .viewer .next { right: calc(50% - 64px); }
   .banner { padding: 32px 16px 24px; }
   .name { font-size: 32px; }
   nav { flex-wrap: wrap; padding: 6px 0; }
