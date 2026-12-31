@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Some Inspiration - T. K. Martin Tsui</title>
+  <meta name="description" content="Photos of T. K. Martin Tsui with some of the scientists who have been an inspiration.">
+  <meta property="og:title" content="Some Inspiration - T. K. Martin Tsui">
+  <meta property="og:description" content="Photos of T. K. Martin Tsui with some of the scientists who have been an inspiration.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="banner">
+      <a href="index.html">
+        <img src="images/logo.png" alt="" width="60">
+        <span class="name">T. K. Martin Tsui</span>
+        <span class="degree">Ph.D., Molecular Biophysics</span>
+      </a>
+    </div>
+    <nav aria-label="Main">
+      <a href="about-me.html">About Me</a>
+      <a href="publications.html">Publications</a>
+      <a href="inspiration.html" aria-current="page">Some Inspiration</a>
+      <a href="contact-me.html">Contact Me</a>
+    </nav>
+  </header>
+  <main id="main">
+<h1>Some Inspiration</h1>
+<!-- To add a photo: copy one <figure> block. The order is shuffled on every visit.
+     Size: "large", "medium" or "small". The tilt is automatic. -->
+<div class="photos">
+<figure class="medium">
+<a href="images/inspiration/ada-yonath-2016.jpg"><img src="images/inspiration/ada-yonath-2016.jpg" alt="Martin Tsui and Ada Yonath standing in front of shelves of journals" width="1153" height="1153"></a>
+<figcaption>With <a href="https://en.wikipedia.org/wiki/Ada_Yonath">Prof. Ada Yonath</a><br><small>Florida State University, circa April 2016</small></figcaption>
+</figure>
+<figure class="large">
+<a href="images/inspiration/hector-viadiu-2014.jpg"><img src="images/inspiration/hector-viadiu-2014.jpg" alt="Martin Tsui, Hector Viadiu and two others outside a restaurant at night" width="1400" height="1050"></a>
+<figcaption>Just catching up with <a href="http://viadiulab.weebly.com/research.html">Prof. Hector Viadiu</a>, Hector's spouse and a former colleague<br><small>La Jolla, CA, circa February 2014</small></figcaption>
+</figure>
+<figure class="medium">
+<a href="images/inspiration/judy-kim-2014.jpg"><img src="images/inspiration/judy-kim-2014.jpg" alt="Judy Kim and Martin Tsui in a conference hall" width="1380" height="1215"></a>
+<figcaption>With Prof. Judy Kim at the Biophysical Society meeting<br><small>San Francisco, CA, circa February 2014</small></figcaption>
+</figure>
+<figure class="large">
+<a href="images/inspiration/steve-au-yeung-2011.jpg"><img src="images/inspiration/steve-au-yeung-2011.jpg" alt="Martin Tsui and Steve Au-Yeung in front of a framed painting of two horses" width="1400" height="1096"></a>
+<figcaption>With Prof. Steve Au-Yeung<br><small>The Chinese University of Hong Kong, circa April or May 2011</small></figcaption>
+</figure>
+<figure class="small">
+<a href="images/sherlock-lam-2011.jpg"><img src="images/sherlock-lam-2011.jpg" alt="Martin Tsui and Dr. Sherlock Lam standing together" width="523" height="523"></a>
+<figcaption>With <a href="sherlock.html">Prof. Sik Lok Sherlock Lam</a><br><small>The Chinese University of Hong Kong, April 2011</small></figcaption>
+</figure>
+<figure class="medium">
+<a href="images/inspiration/venki-ramakrishnan-2011.jpg"><img src="images/inspiration/venki-ramakrishnan-2011.jpg" alt="Venki Ramakrishnan and Martin Tsui standing together in a campus garden" width="720" height="960"></a>
+<figcaption>With <a href="https://en.wikipedia.org/wiki/Venki_Ramakrishnan">Prof. Venki Ramakrishnan</a><br><small>The Chinese University of Hong Kong, circa 2011</small></figcaption>
+</figure>
+</div>
+<script>
+// Shuffle the photos each time the page loads
+const photos = document.querySelector(".photos");
+const prints = [...photos.children];
+for (let i = prints.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [prints[i], prints[j]] = [prints[j], prints[i]];
+}
+photos.append(...prints);
+</script>
+  </main>
+  <footer>
+    <span>&copy; 2021 by TKMT</span>
+    <a href="https://www.linkedin.com/in/t-k-martin-t-8a001619">LinkedIn</a>
+  </footer>
+</body>
+</html>

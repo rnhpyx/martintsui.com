@@ -84,6 +84,47 @@ li { margin-bottom: 14px; }
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 .with-cover { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; }
 .with-cover h2:first-child { margin-top: 0; }
+/* Some Inspiration page: loosely scattered prints */
+.photos { columns: 2; column-gap: 48px; padding: 8px; }
+.photos figure {
+  break-inside: avoid;
+  margin: 0 auto 44px;
+  padding: 12px 12px 16px;
+  background: #f7f4ec;
+  color: #26323d;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .5);
+  transform: rotate(-1.6deg);
+  transition: transform .25s;
+}
+.photos figure:nth-child(3n + 2) { margin-right: 4%; transform: rotate(2.2deg); }
+.photos figure:nth-child(3n) { margin-left: 8%; transform: rotate(1.1deg); }
+.photos figure:nth-child(4n) { transform: rotate(-2.4deg); }
+.photos figure:hover, .photos figure:focus-within { transform: none; }
+.photos .medium { width: 84%; }
+.photos .small { width: 68%; }
+.photos img { display: block; width: 100%; }
+.photos figcaption { margin-top: 12px; line-height: 1.45; }
+.photos figcaption a { color: #10568a; }
+.photos figcaption a:hover { color: #000; }
+/* Homepage: three small prints linking to the Some Inspiration page */
+.strip { display: flex; justify-content: center; gap: 28px; margin: 56px 0 16px; }
+.strip a {
+  flex: 0 1 220px;
+  padding: 9px 9px 12px;
+  background: #f7f4ec;
+  color: #26323d;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .5);
+  transform: rotate(-2deg);
+  transition: transform .25s;
+}
+.strip a:nth-child(2) { margin-top: 14px; transform: rotate(1.4deg); }
+.strip a:nth-child(3) { transform: rotate(-.9deg); }
+.strip a:hover, .strip a:focus { transform: none; color: #10568a; }
+.strip img { display: block; width: 100%; margin-bottom: 9px; }
 article { max-width: 820px; margin: 0 auto; }
 .aside { float: right; width: 300px; margin: 0 0 20px 28px; }
 
@@ -92,7 +133,18 @@ footer { display: flex; justify-content: center; gap: 24px; padding: 24px; font-
 @media (max-width: 720px) {
   .banner { padding: 32px 16px 24px; }
   .name { font-size: 32px; }
+  nav { flex-wrap: wrap; padding: 6px 0; }
+  nav a { flex: 0 0 50%; padding: 8px 4px; font-size: 15px; text-align: center; }
   .intro, .columns, .with-cover { grid-template-columns: minmax(0, 1fr); }
   .with-cover figure { max-width: 260px; }
+  .strip { gap: 12px; margin-top: 40px; }
+  .strip a { padding: 6px 6px 8px; font-size: 12px; overflow-wrap: normal; }
+  .photos { columns: 1; padding: 0; }
+  .photos .medium { width: 90%; }
+  .photos .small { width: 80%; }
   .aside { float: none; width: auto; margin: 0 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photos figure, .strip a { transition: none; }
 }
