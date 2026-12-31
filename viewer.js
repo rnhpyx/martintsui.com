@@ -11,12 +11,12 @@ viewer.innerHTML = `
     <div class="frame">
       <div class="blur"></div>
       <img alt="" draggable="false">
-      <button class="close" aria-label="Close">${icon("M6 6l12 12M18 6L6 18")}</button>
-      <button class="prev" aria-label="Previous photo">${icon("M15 5l-7 7 7 7")}</button>
-      <button class="next" aria-label="Next photo">${icon("M9 5l7 7-7 7")}</button>
     </div>
     <figcaption></figcaption>
-  </figure>`;
+  </figure>
+  <button class="close" aria-label="Close">${icon("M6 6l12 12M18 6L6 18")}</button>
+  <button class="prev" aria-label="Previous photo">${icon("M15 5l-7 7 7 7")}</button>
+  <button class="next" aria-label="Next photo">${icon("M9 5l7 7-7 7")}</button>`;
 document.body.append(viewer);
 const find = (s) => viewer.querySelector(s);
 let current = 0;
