@@ -32,7 +32,7 @@ function resize() {
   radius = Math.max(30, Math.min(78, margin * 0.36));
   x0 = w - Math.max(radius + 12, margin / 2);
   rise = radius * 0.34; // height per base pair
-  strength = w < 720 ? 0.5 : 1;
+  strength = w < 720 ? 0.28 : 0.55; // overall brightness: phones, computers
   request();
 }
 
